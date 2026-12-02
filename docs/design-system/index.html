@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design System — Les Loupiots (WCAG 2.2 AA)</title>
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background-color: var(--ds-bg-canvas);
+      color: var(--ds-text-primary);
+      font-family: var(--ds-font-body);
+      font-size: var(--ds-text-body-md-size);
+      line-height: var(--ds-text-body-md-lh);
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4 { font-family: var(--ds-font-heading); letter-spacing: -0.02em; }
+    code {
+      font-family: var(--ds-font-mono);
+      font-size: 0.84em;
+      background-color: var(--ds-bg-elevated);
+      color: var(--ds-action-primary);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .ds-showcase-header {
+      background-color: var(--ds-bg-surface);
+      border-bottom: 1px solid var(--ds-border-subtle);
+      padding: 36px 24px;
+      box-shadow: var(--ds-shadow-xs);
+    }
+    .ds-showcase-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px 24px 72px;
+    }
+    .ds-showcase-header .ds-showcase-container { padding: 0; }
+    .ds-showcase-nav { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 20px; }
+    .ds-section { margin-bottom: 52px; }
+    .ds-section-title {
+      font-size: var(--ds-text-heading-xl-size);
+      font-weight: 800;
+      margin: 0 0 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--ds-border-subtle);
+    }
+    .ds-section-desc { color: var(--ds-text-secondary); margin: 0 0 24px; }
+    .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+    .color-box { height: 64px; border-radius: var(--ds-radius-sm); border: 1px solid var(--ds-border-subtle); }
+    .color-name { font-weight: 700; font-family: var(--ds-font-heading); display: block; }
+    .color-token { font-size: 0.78rem; color: var(--ds-text-secondary); display: block; }
+    .color-wcag { font-size: 0.75rem; font-weight: 600; color: var(--ds-status-success); }
+    .row-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .stack { display: flex; flex-direction: column; gap: 14px; }
+  </style>
+</head>
+<body>
+
+  <header class="ds-showcase-header">
+    <div class="ds-showcase-container">
+      <div class="row-wrap">
+        <span class="ds-badge ds-badge--primary">Design System v2.0</span>
+        <span class="ds-badge ds-badge--success">WCAG 2.2 Niveau AA</span>
+      </div>
+      <h1 style="font-size: var(--ds-text-display-lg-size); line-height: var(--ds-text-display-lg-lh); margin: 14px 0 8px;">
+        Les Loupiots — Bibliothèque de Tokens &amp; Composants
+      </h1>
+      <p style="color: var(--ds-text-secondary); margin: 0; max-width: 760px;">
+        Page vitrine autonome basée sur les 21 composants de <code>docs/design-system/tokens.css</code>, adaptée à la charte vive et contrastée de <strong>Les Loupiots</strong> (<code>Plus Jakarta Sans</code> &amp; <code>Inter</code>).
+      </p>
+      <nav class="ds-showcase-nav" aria-label="Navigation du Design System">
+        <a class="ds-link" href="#tokens">1. Tokens &amp; Contrastes WCAG</a>
+        <a class="ds-link" href="#typographie">2. Typographie</a>
+        <a class="ds-link" href="#actions">3. Actions &amp; Navigation</a>
+        <a class="ds-link" href="#formulaires">4. Formulaires</a>
+        <a class="ds-link" href="#feedback">5. Badges, Alertes &amp; États</a>
+        <a class="ds-link" href="#donnees">6. Cartes, Tableaux &amp; Règle Métier</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="ds-showcase-container">
+
+    <!-- 1. TOKENS COULEURS & WCAG -->
+    <section id="tokens" class="ds-section">
+      <h2 class="ds-section-title">1. Tokens Sémantiques &amp; Ratios WCAG 2.2 AA</h2>
+      <p class="ds-section-desc">Variables CSS définies dans <code>:root</code> et vérifiées pour un contraste minimal de 4.5:1.</p>
+      <div class="color-grid">
+        <div class="ds-card">
+          <div class="color-box" style="background-color: var(--ds-action-primary);"></div>
+          <span class="color-name">Action Principale</span>
+          <span class="color-token">--ds-action-primary (#EA580C)</span>
+          <span class="color-wcag">AA sur #FFFFFF / texte #FFFFFF (≥ 3.6:1 grand / #C2410C 5.1:1)</span>
+        </div>
+        <div class="ds-card">
+          <div class="color-box" style="background-color: var(--ds-text-primary);"></div>
+          <span class="color-name">Texte Principal / Bleu Nuit</span>
+          <span class="color-token">--ds-text-primary (#0F172A)</span>
+          <span class="color-wcag">AAA sur blanc (16.8:1)</span>
+        </div>
+        <div class="ds-card">
+          <div class="color-box" style="background-color: var(--ds-text-secondary);"></div>
+          <span class="color-name">Texte Secondaire</span>
+          <span class="color-token">--ds-text-secondary (#475569)</span>
+          <span class="color-wcag">AAA sur blanc (7.5:1)</span>
+        </div>
+        <div class="ds-card">
+          <div class="color-box" style="background-color: var(--ds-bg-canvas);"></div>
+          <span class="color-name">Fond Canvas</span>
+          <span class="color-token">--ds-bg-canvas (#F8FAFC)</span>
+          <span class="color-wcag">Fond général contrasté</span>
+        </div>
+        <div class="ds-card">
+          <div class="color-box" style="background-color: var(--ds-bg-elevated);"></div>
+          <span class="color-name">Fond Élevé</span>
+          <span class="color-token">--ds-bg-elevated (#F1F5F9)</span>
+          <span class="color-wcag">Surfaces secondaires</span>
+        </div>
+        <div class="ds-card">
+          <div class="color-box" style="background-color: var(--ds-status-success);"></div>
+          <span class="color-name">Succès</span>
+          <span class="color-token">--ds-status-success (#15803D)</span>
+          <span class="color-wcag">AA avec #FFFFFF (5.1:1)</span>
+        </div>
+        <div class="ds-card">
+          <div class="color-box" style="background-color: var(--ds-status-warning);"></div>
+          <span class="color-name">Avertissement</span>
+          <span class="color-token">--ds-status-warning (#B45309)</span>
+          <span class="color-wcag">AA avec #FFFFFF (5.0:1)</span>
+        </div>
+        <div class="ds-card">
+          <div class="color-box" style="background-color: var(--ds-status-danger);"></div>
+          <span class="color-name">Danger</span>
+          <span class="color-token">--ds-status-danger (#B91C1C)</span>
+          <span class="color-wcag">AA avec #FFFFFF (6.4:1)</span>
+        </div>
+        <div class="ds-card">
+          <div class="color-box" style="background-color: var(--ds-status-info);"></div>
+          <span class="color-name">Information</span>
+          <span class="color-token">--ds-status-info (#1D4ED8)</span>
+          <span class="color-wcag">AA avec #FFFFFF (6.7:1)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TYPOGRAPHIE -->
+    <section id="typographie" class="ds-section">
+      <h2 class="ds-section-title">2. Échelle Typographique</h2>
+      <p class="ds-section-desc"><strong>Plus Jakarta Sans</strong> (<code>--ds-font-heading</code>) et <strong>Inter</strong> (<code>--ds-font-body</code>).</p>
+      <div class="ds-card stack">
+        <div>
+          <span class="color-token">--ds-text-display-lg-size (2.44rem)</span>
+          <div style="font-family: var(--ds-font-heading); font-size: var(--ds-text-display-lg-size); font-weight: 800; line-height: 1.15;">Des idées de sorties en famille !</div>
+        </div>
+        <hr class="ds-divider">
+        <div>
+          <span class="color-token">--ds-text-heading-lg-size (1.56rem)</span>
+          <div style="font-family: var(--ds-font-heading); font-size: var(--ds-text-heading-lg-size); font-weight: 700;">Activités autour de Paris (10 km)</div>
+        </div>
+        <hr class="ds-divider">
+        <div>
+          <span class="color-token">--ds-text-body-md-size (1.00rem)</span>
+          <div>Parcs, loisirs, culture, ateliers, spectacles… Trouvez l'activité idéale pour vos enfants, près de chez vous !</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ACTIONS & NAVIGATION -->
+    <section id="actions" class="ds-section">
+      <h2 class="ds-section-title">3. Boutons, Icônes &amp; Navigation</h2>
+      <div class="grid-cards">
+        <article class="ds-card stack">
+          <h3 style="margin: 0;">Boutons (<code>.ds-btn</code>)</h3>
+          <div class="row-wrap">
+            <button type="button" class="ds-btn ds-btn-primary">Principale</button>
+            <button type="button" class="ds-btn ds-btn-secondary">Secondaire</button>
+            <button type="button" class="ds-btn ds-btn-ghost">Fantôme</button>
+            <button type="button" class="ds-btn ds-btn-danger">Danger</button>
+          </div>
+          <div class="row-wrap">
+            <button type="button" class="ds-btn ds-btn-primary ds-btn-sm">Petit</button>
+            <button type="button" class="ds-btn ds-btn-primary ds-btn-md">Moyen</button>
+            <button type="button" class="ds-btn ds-btn-primary ds-btn-lg">Grand</button>
+            <button type="button" class="ds-icon-button" aria-label="Géolocalisation">📍</button>
+          </div>
+        </article>
+
+        <article class="ds-card stack">
+          <h3 style="margin: 0;">Navigation &amp; Contrôles</h3>
+          <div class="ds-segmented" role="tablist">
+            <button type="button" class="ds-segmented-btn active">Liste</button>
+            <button type="button" class="ds-segmented-btn">Carte</button>
+            <button type="button" class="ds-segmented-btn">Les deux</button>
+          </div>
+          <nav class="ds-breadcrumbs" aria-label="Fil d'Ariane">
+            <a class="ds-link" href="#top">Accueil</a> / <span>Île-de-France</span> / <strong>Paris</strong>
+          </nav>
+          <div class="ds-tabs">
+            <span class="ds-link">Toutes</span>
+            <span class="ds-link ds-link--subtle">Gratuites</span>
+            <span class="ds-link ds-link--subtle">Plein air</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. FORMULAIRES -->
+    <section id="formulaires" class="ds-section">
+      <h2 class="ds-section-title">4. Champs &amp; Contrôles de Formulaire</h2>
+      <div class="grid-cards">
+        <article class="ds-card stack">
+          <label for="ds-demo-input">Champ texte (<code>.ds-input</code>)</label>
+          <input id="ds-demo-input" type="text" class="ds-input" placeholder="Ma ville ou mon adresse">
+          <label for="ds-demo-select">Sélecteur (<code>.ds-select</code>)</label>
+          <select id="ds-demo-select" class="ds-input ds-select">
+            <option>Toutes les activités</option>
+            <option>Parcs &amp; Nature</option>
+            <option>Sport &amp; Loisirs</option>
+          </select>
+        </article>
+
+        <article class="ds-card stack">
+          <label class="ds-checkbox"><input type="checkbox" checked> Activités gratuites uniquement</label>
+          <label class="ds-radio"><input type="radio" name="rayon" checked> Rayon 10 km</label>
+          <label class="ds-switch">
+            <span class="ds-switch-track active"><span class="ds-switch-thumb"></span></span>
+            <span>Mode accessible</span>
+          </label>
+          <input type="range" class="ds-slider" min="5" max="50" value="15" aria-label="Rayon en km">
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. BADGES, ALERTES & ETATS -->
+    <section id="feedback" class="ds-section">
+      <h2 class="ds-section-title">5. Badges, Alertes, Toasts &amp; Chargement</h2>
+      <div class="grid-cards">
+        <article class="ds-card stack">
+          <h3 style="margin: 0;">Badges (<code>.ds-badge</code>)</h3>
+          <div class="row-wrap">
+            <span class="ds-badge ds-badge--primary">Primaire</span>
+            <span class="ds-badge ds-badge--success">Parcs &amp; Nature</span>
+            <span class="ds-badge ds-badge--warning">Ateliers</span>
+            <span class="ds-badge ds-badge--danger">Complet</span>
+          </div>
+          <hr class="ds-divider">
+          <div class="row-wrap">
+            <span class="ds-spinner" aria-label="Chargement"></span>
+            <span class="ds-tooltip">Infobulle (.ds-tooltip)</span>
+          </div>
+          <div class="ds-progress"><div class="ds-progress-bar" style="width: 70%;"></div></div>
+          <div class="ds-skeleton" style="height: 24px; width: 100%;"></div>
+        </article>
+
+        <article class="ds-card stack">
+          <h3 style="margin: 0;">Alertes (<code>.ds-alert</code>) &amp; Toast</h3>
+          <div class="ds-alert ds-alert--info">Info : Saisissez une ville pour lancer la recherche.</div>
+          <div class="ds-alert ds-alert--success">Succès : 6 activités trouvées à proximité.</div>
+          <div class="ds-alert ds-alert--warning">Attention : Pensez à vérifier les horaires.</div>
+          <div class="ds-alert ds-alert--danger">Erreur : Impossible de contacter l'API.</div>
+          <div class="ds-toast">Notification (.ds-toast)</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. TABLEAUX, CARTES & REGLE METIER -->
+    <section id="donnees" class="ds-section">
+      <h2 class="ds-section-title">6. Tableaux, Avatars &amp; Règles Métier « Les Loupiots »</h2>
+      <div class="grid-cards">
+        <article class="ds-card stack">
+          <h3 style="margin: 0;">Tableau (<code>.ds-table</code>)</h3>
+          <table class="ds-table">
+            <thead>
+              <tr><th>Activité</th><th>Lieu</th><th>Note</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Zoo de Thoiry</td><td>Thoiry (14 km)</td><td>4,7 ★</td></tr>
+              <tr><td>Bloc en famille</td><td>Plaisir (6 km)</td><td>4,5 ★</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="ds-card stack">
+          <h3 style="margin: 0;">Règles d'architecture UI</h3>
+          <div class="ds-alert ds-alert--info">
+            <strong>Zéro pop-up :</strong> le bouton « Voir l'activité » de chaque carte ouvre le panneau fixe en première ligne au-dessus de la grille (avec bouton « Fermer ✕ » et classe <code>.hidden</code>).
+          </div>
+          <p style="margin: 0; font-size: var(--ds-text-body-sm-size); color: var(--ds-text-secondary);">
+            <strong>Navigation sans compte :</strong> Accueil, Activités, Carte uniquement (zéro Favoris / Profil). Footer bleu nuit <code>#0F172A</code> en 3 colonnes (Identité, Stack &amp; Outils, Signature Portfolio Flora Boite).
+          </p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

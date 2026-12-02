@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" fill="none">
+  <!-- Fond carte type OpenStreetMap -->
+  <rect width="360" height="640" fill="#F1F5F9"/>
+
+  <!-- Zones vertes (parcs) -->
+  <path d="M20 40 Q90 25 135 90 Q110 155 30 140 Z" fill="#DCFCE7"/>
+  <path d="M245 380 Q325 360 345 450 Q315 510 230 480 Z" fill="#DCFCE7"/>
+  <rect x="35" y="450" width="95" height="80" rx="18" fill="#DCFCE7"/>
+
+  <!-- Rivière / Lac -->
+  <path d="M-10 250 C80 230, 140 310, 230 280 C295 258, 330 220, 375 235 L375 268 C325 255, 290 292, 230 314 C135 346, 75 266, -10 285 Z" fill="#BFDBFE"/>
+
+  <!-- Réseau routier -->
+  <path d="M0 110 L360 150 M0 350 L360 310 M0 520 L360 490 M85 0 L110 640 M250 0 L220 640" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+  <path d="M0 190 L360 175 M0 425 L360 445 M170 0 L155 640 M310 0 L325 640" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  <path d="M35 60 L315 585" stroke="#E2E8F0" stroke-width="3" stroke-dasharray="6 6"/>
+
+  <!-- Cercle rayon de recherche (ex. 10 km) + halo bleu -->
+  <circle cx="180" cy="315" r="128" fill="#3B82F6" fill-opacity="0.10" stroke="#3B82F6" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="6 5"/>
+  <circle cx="180" cy="315" r="42" fill="#3B82F6" fill-opacity="0.18"/>
+
+  <!-- Repère GPS central (Adresse recherchée / Position de départ) -->
+  <circle cx="180" cy="315" r="13" fill="#2563EB" stroke="#FFFFFF" stroke-width="4"/>
+
+  <!-- Épingle 1 : Parcs & Nature (Vert #16A34A) -->
+  <g transform="translate(88, 130)">
+    <path d="M18 0C8.1 0 0 8.1 0 18C0 30 18 44 18 44C18 44 36 30 36 18C36 8.1 27.9 0 18 0Z" fill="#16A34A" stroke="#FFFFFF" stroke-width="2.5"/>
+    <circle cx="18" cy="17" r="6.5" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Épingle 2 : Loisirs (Orange #F97316) -->
+  <g transform="translate(248, 175)">
+    <path d="M18 0C8.1 0 0 8.1 0 18C0 30 18 44 18 44C18 44 36 30 36 18C36 8.1 27.9 0 18 0Z" fill="#F97316" stroke="#FFFFFF" stroke-width="2.5"/>
+    <circle cx="18" cy="17" r="6.5" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Épingle 3 : Culture (Violet #7C3AED) -->
+  <g transform="translate(92, 372)">
+    <path d="M18 0C8.1 0 0 8.1 0 18C0 30 18 44 18 44C18 44 36 30 36 18C36 8.1 27.9 0 18 0Z" fill="#7C3AED" stroke="#FFFFFF" stroke-width="2.5"/>
+    <circle cx="18" cy="17" r="6.5" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Épingle 4 : Parcs & Nature (Vert #16A34A) -->
+  <g transform="translate(256, 408)">
+    <path d="M18 0C8.1 0 0 8.1 0 18C0 30 18 44 18 44C18 44 36 30 36 18C36 8.1 27.9 0 18 0Z" fill="#16A34A" stroke="#FFFFFF" stroke-width="2.5"/>
+    <circle cx="18" cy="17" r="6.5" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Épingle 5 : Loisirs (Orange #F97316) -->
+  <g transform="translate(162, 468)">
+    <path d="M18 0C8.1 0 0 8.1 0 18C0 30 18 44 18 44C18 44 36 30 36 18C36 8.1 27.9 0 18 0Z" fill="#F97316" stroke="#FFFFFF" stroke-width="2.5"/>
+    <circle cx="18" cy="17" r="6.5" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Boutons + et - de zoom Leaflet en bas à droite -->
+  <g transform="translate(308, 548)">
+    <rect width="36" height="72" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <line x1="0" y1="36" x2="36" y2="36" stroke="#E2E8F0" stroke-width="1.5"/>
+    <path d="M18 12V24M12 18H24" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M12 54H24" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+</svg>

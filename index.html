@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les Loupiots — Des idées de sorties en famille !</title>
+
+  <!-- Design System Tokens & Composants (Plus Jakarta Sans, Inter, WCAG 2.2 AA) -->
+  <link rel="stylesheet" href="docs/design-system/tokens.css">
+
+  <!-- Leaflet CSS (Carte interactive) -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  >
+
+  <!-- Styles de l'application Les Loupiots -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Barre du haut blanche -->
+  <header class="app-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-link" aria-label="Accueil Les Loupiots">
+        <span class="brand-logo" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 40 44" fill="none">
+            <path d="M20 2C10.6 2 3 9.6 3 19C3 30.5 20 42 20 42C20 42 37 30.5 37 19C37 9.6 29.4 2 20 2Z" fill="#F97316"/>
+            <circle cx="20" cy="18" r="11" fill="#FFFFFF"/>
+            <circle cx="16.5" cy="14.5" r="2.1" fill="#0F172A"/>
+            <circle cx="23.5" cy="14.5" r="2.1" fill="#EA580C"/>
+            <circle cx="20" cy="17.5" r="1.8" fill="#FACC15"/>
+            <path d="M13 23C13 20.5 14.8 19 16.5 19C18 19 19.2 20 19.5 21.5C20.2 20 21.5 19 23.5 19C25.2 19 27 20.5 27 23" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-title">Les <span>Loupiots</span></span>
+      </a>
+
+      <!-- Menu centré Desktop -->
+      <nav class="desktop-nav" aria-label="Navigation principale">
+        <a href="#top" class="nav-pill is-active">Accueil</a>
+        <a href="#activities-section" class="nav-pill">Activités</a>
+        <a href="#map-section" class="nav-pill">Carte</a>
+      </nav>
+
+      <!-- Droite : Cloche + Hamburger (Mobile) -->
+      <div class="header-actions">
+        <button type="button" class="ds-icon-button bell-btn" aria-label="Notifications">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="bell-dot" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" class="ds-icon-button hamburger-btn" aria-label="Ouvrir le menu" aria-expanded="false">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Bannière Hero pleine largeur (image panoramique en background CSS) + Barre de recherche -->
+  <section id="top" class="hero-wrapper">
+    <div class="hero-banner">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="hero-title-row">
+            <h1 class="hero-title">
+              Des idées de sorties
+              <span class="hero-title-highlight">
+                en famille !
+                <svg class="hero-underline" viewBox="0 0 220 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M3 10C65 3 155 3 217 9" stroke="#FACC15" stroke-width="5" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </h1>
+            <svg class="hero-rays" width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M6 12L18 4M10 22L28 18M8 32L22 34" stroke="#FACC15" stroke-width="3.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="hero-subtitle">
+            Parcs, loisirs, culture, ateliers, spectacles... Trouvez l'activité idéale pour vos enfants, près de chez vous !
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barre de recherche multi-filtres (chevauchant le bas de la bannière) -->
+    <div class="search-dock">
+      <form id="search-form" class="search-bar" role="search" aria-label="Rechercher des activités">
+        <p class="mobile-search-heading">Trouve une activité près de chez toi</p>
+
+        <!-- 1. Champ Ville ou adresse -->
+        <div class="search-control search-control--text">
+          <span class="control-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </span>
+          <input
+            id="search-input"
+            type="search"
+            class="ds-input search-input"
+            placeholder="Ma ville ou mon adresse"
+            aria-label="Ma ville ou mon adresse"
+            required
+          >
+          <button id="geoloc-btn" type="button" class="ds-icon-button geoloc-btn" title="Me géolocaliser" aria-label="Utiliser ma position actuelle">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="7"></circle>
+              <circle cx="12" cy="12" r="2"></circle>
+              <line x1="12" y1="2" x2="12" y2="5"></line>
+              <line x1="12" y1="19" x2="12" y2="22"></line>
+              <line x1="2" y1="12" x2="5" y2="12"></line>
+              <line x1="19" y1="12" x2="22" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+
+        <!-- 2. Sélecteur Toutes les activités -->
+        <div class="search-control search-control--select">
+          <span class="control-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            </svg>
+          </span>
+          <select id="category-select" class="ds-input ds-select search-select" aria-label="Filtrer par catégorie">
+            <option value="">Toutes les activités</option>
+            <option value="parcs">Parcs &amp; Nature</option>
+            <option value="culture">Culture &amp; Spectacles</option>
+            <option value="sport">Sport &amp; Loisirs</option>
+            <option value="ateliers">Ateliers Créatifs</option>
+            <option value="evenements">Événements</option>
+          </select>
+        </div>
+
+        <!-- 3. Sélecteur Rayon 10 km -->
+        <div class="search-control search-control--radius">
+          <span class="control-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="8"></circle>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </span>
+          <select id="radius-select" class="ds-input ds-select search-select" aria-label="Rayon de recherche">
+            <option value="5">5 km</option>
+            <option value="10" selected>10 km</option>
+            <option value="25">25 km</option>
+            <option value="50">50 km</option>
+          </select>
+        </div>
+
+        <!-- 4. Bouton orange Rechercher -->
+        <button id="search-btn" type="submit" class="ds-btn ds-btn-primary search-submit">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Rechercher</span>
+        </button>
+      </form>
+
+      <!-- Barre horizontale compacte : Filtres rapides & Accessibilité -->
+      <div class="quick-filters-bar" aria-label="Filtres rapides et accessibilité">
+        <label class="ds-checkbox">
+          <input type="checkbox" id="filter-free">
+          <span>Activités gratuites uniquement</span>
+        </label>
+
+        <label class="ds-switch">
+          <input type="checkbox" id="filter-accessible" class="switch-native-input">
+          <span class="ds-switch-track" aria-hidden="true">
+            <span class="ds-switch-thumb"></span>
+          </span>
+          <span>Mode accessible (PMR &amp; poussette)</span>
+        </label>
+
+        <div class="env-filters" role="group" aria-label="Filtre rapide d'environnement">
+          <button type="button" class="ds-badge ds-badge--primary env-filter-btn is-active" data-env="all">Toutes</button>
+          <button type="button" class="ds-badge env-filter-btn" data-env="free">Gratuites</button>
+          <button type="button" class="ds-badge env-filter-btn" data-env="outdoor">Plein air</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Corps principal Desktop en 3 zones côte à côte (empilé sur Mobile) -->
+  <main class="workspace-grid">
+
+    <!-- Zone 1 (Gauche ~220px) : Catégories d'activités / Catégories populaires -->
+    <aside class="categories-column" aria-label="Catégories d'activités">
+      <h2 class="column-title desktop-only-title">Catégories d'activités</h2>
+      <h2 class="column-title mobile-only-title">Catégories populaires</h2>
+
+      <div class="categories-list" data-list-container="categories">
+        <button type="button" class="category-pill cat-nature" data-category="parcs">
+          <span class="cat-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L6 10h3l-4 7h6v5h2v-5h6l-4-7h3L12 2z"/>
+            </svg>
+          </span>
+          <span class="cat-label">Parcs &amp; Nature</span>
+        </button>
+
+        <button type="button" class="category-pill cat-culture" data-category="culture">
+          <span class="cat-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 5c4-2 8-2 10 0v7a5 5 0 0 1-10 0V5z"></path>
+              <path d="M12 8c4-2 8-2 10 0v7a5 5 0 0 1-10 0V8z"></path>
+            </svg>
+          </span>
+          <span class="cat-label">Culture &amp; Spectacles</span>
+        </button>
+
+        <button type="button" class="category-pill cat-sport" data-category="sport">
+          <span class="cat-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polygon points="12 7 16 10 14.5 15 9.5 15 8 10 12 7"></polygon>
+            </svg>
+          </span>
+          <span class="cat-label">Sport &amp; Loisirs</span>
+        </button>
+
+        <button type="button" class="category-pill cat-atelier" data-category="ateliers">
+          <span class="cat-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+              <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+              <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+              <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+              <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-4.9-4.5-9-10-9z"></path>
+            </svg>
+          </span>
+          <span class="cat-label">Ateliers Créatifs</span>
+        </button>
+
+        <button type="button" class="category-pill cat-event" data-category="evenements">
+          <span class="cat-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+          </span>
+          <span class="cat-label">Événements</span>
+        </button>
+
+        <button type="button" class="category-pill cat-must" data-category="incontournables">
+          <span class="cat-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </span>
+          <span class="cat-label">Incontournables</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Zone 2 (Centrale, la plus large) : Alertes + En-tête + Détail + Grille + Avis -->
+    <section id="activities-section" class="results-column" aria-label="Activités à proximité">
+      <!-- Zone d'alertes dynamiques (.ds-alert) -->
+      <div id="alerts-zone" class="alerts-zone">
+        <div id="alert-info" class="ds-alert ds-alert--info" role="status">
+          <strong>Info :</strong> Saisissez une ville ou un rayon pour découvrir les sorties familiales.
+        </div>
+        <div id="alert-success" class="ds-alert ds-alert--success hidden" role="status">
+          <strong>Succès :</strong> Activités familiales trouvées à proximité.
+        </div>
+        <div id="alert-warning" class="ds-alert ds-alert--warning hidden" role="status">
+          <strong>Attention :</strong> Peu d'activités trouvées dans ce rayon, essayez d'élargir votre recherche.
+        </div>
+        <div id="alert-error" class="ds-alert ds-alert--danger hidden" role="alert">
+          <strong>Erreur API :</strong> Impossible de charger les activités pour le moment.
+        </div>
+      </div>
+
+      <!-- En-tête des résultats : Fil d'Ariane + Titre + Contrôle de vue -->
+      <div class="results-header-block">
+        <nav class="ds-breadcrumbs results-breadcrumbs" aria-label="Fil d'Ariane">
+          <a href="#top" class="ds-link">Accueil</a>
+          <span aria-hidden="true">/</span>
+          <span>Île-de-France</span>
+          <span aria-hidden="true">/</span>
+          <strong id="breadcrumb-city">Paris</strong>
+        </nav>
+
+        <div class="results-header">
+          <h2 class="column-title">
+            Activités autour de <span id="current-city-label">Paris</span> <span class="radius-inline">(10 km)</span>
+          </h2>
+
+          <div class="ds-segmented view-switcher" role="tablist" aria-label="Mode d'affichage">
+            <button type="button" class="ds-segmented-btn" data-view="list" aria-selected="false">Liste</button>
+            <button type="button" class="ds-segmented-btn" data-view="map" aria-selected="false">Carte</button>
+            <button type="button" class="ds-segmented-btn active" data-view="both" aria-selected="true">Les deux</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Zone détail intégrée en 1re ligne tout en haut (sans pop-up) -->
+      <article id="activity-detail" class="ds-card detail-panel" aria-live="polite" aria-label="Détail de l'activité sélectionnée">
+        <button id="close-detail-btn" type="button" class="ds-btn ds-btn-secondary ds-btn-sm detail-close-btn" aria-label="Fermer le détail" data-action="close-detail">
+          Fermer ✕
+        </button>
+
+        <div class="detail-media">
+          <img
+            id="detail-image"
+            src="assets/zoo-thoiry.jpg"
+            alt="Girafes observées par des enfants au Zoo de Thoiry"
+            class="detail-photo"
+            data-slot="detail-image"
+          >
+        </div>
+
+        <div class="detail-body">
+          <div class="detail-badges">
+            <span id="detail-badge-category" class="ds-badge badge-green" data-slot="detail-category">Parcs &amp; Nature</span>
+            <span id="detail-badge-date" class="ds-badge" data-slot="detail-date">Tous les jours · 10h00 - 18h00</span>
+            <span id="detail-badge-price" class="ds-badge" data-slot="detail-price">À partir de 25 € · Gratuit -3 ans</span>
+          </div>
+
+          <h3 id="detail-title" class="detail-title" data-slot="detail-title">
+            Zoo de Thoiry — Safari &amp; Parc animalier
+          </h3>
+
+          <p id="detail-location" class="detail-location" data-slot="detail-location">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>2 Rue du Pavillon de Montreuil, 78770 Thoiry</span>
+          </p>
+
+          <p id="detail-description" class="detail-description" data-slot="detail-description">
+            Embarquez pour une journée inoubliable au cœur d'une réserve de 150 hectares abritant plus de 1 500 animaux en semi-liberté. Entre le parcours safari en voiture, le tunnel des lions et l'arche des petites bêtes, petits et grands vivent un véritable moment d'émerveillement en plein air.
+          </p>
+        </div>
+      </article>
+
+      <!-- Grille 3 colonnes × 2 lignes (6 activités réalistes) -->
+      <div id="activities-list" class="cards-grid" data-list-container="activities">
+        <!-- Carte 1 -->
+        <article class="ds-card activity-card is-active" data-activity-id="1" tabindex="0">
+          <div class="card-media">
+            <img src="assets/zoo-thoiry.jpg" alt="Girafes au Zoo de Thoiry" class="card-photo" data-slot="photo">
+            <span class="ds-badge card-badge badge-green" data-slot="badge">Parcs &amp; Nature</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title" data-slot="title">Zoo de Thoiry</h3>
+            <p class="card-location" data-slot="location">
+              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span>Thoiry (14 km)</span>
+            </p>
+            <p class="card-rating" data-slot="rating"><span class="star" aria-hidden="true">★</span> <strong>4,7</strong> <span>(1 236 avis)</span></p>
+            <button type="button" class="ds-btn ds-btn-primary card-cta" data-action="view-activity">Voir l'activité</button>
+          </div>
+        </article>
+
+        <!-- Carte 2 -->
+        <article class="ds-card activity-card" data-activity-id="2" tabindex="0">
+          <div class="card-media">
+            <img src="assets/bloc-famille.jpg" alt="Enfant grimpant un mur d'escalade coloré" class="card-photo" data-slot="photo">
+            <span class="ds-badge card-badge badge-blue" data-slot="badge">Sport &amp; Loisirs</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title" data-slot="title">Bloc en famille</h3>
+            <p class="card-location" data-slot="location">
+              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span>Plaisir (6 km)</span>
+            </p>
+            <p class="card-rating" data-slot="rating"><span class="star" aria-hidden="true">★</span> <strong>4,5</strong> <span>(320 avis)</span></p>
+            <button type="button" class="ds-btn ds-btn-primary card-cta" data-action="view-activity">Voir l'activité</button>
+          </div>
+        </article>
+
+        <!-- Carte 3 -->
+        <article class="ds-card activity-card" data-activity-id="3" tabindex="0">
+          <div class="card-media">
+            <img src="assets/chateau-versailles.jpg" alt="Façade et jardins du Château de Versailles" class="card-photo" data-slot="photo">
+            <span class="ds-badge card-badge badge-purple" data-slot="badge">Culture</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title" data-slot="title">Château de Versailles</h3>
+            <p class="card-location" data-slot="location">
+              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span>Versailles (12 km)</span>
+            </p>
+            <p class="card-rating" data-slot="rating"><span class="star" aria-hidden="true">★</span> <strong>4,8</strong> <span>(9 421 avis)</span></p>
+            <button type="button" class="ds-btn ds-btn-primary card-cta" data-action="view-activity">Voir l'activité</button>
+          </div>
+        </article>
+
+        <!-- Carte 4 (2e ligne) -->
+        <article class="ds-card activity-card" data-activity-id="4" tabindex="0">
+          <div class="card-media">
+            <img src="assets/atelier-poterie.jpg" alt="Enfants peignant des poteries en atelier" class="card-photo" data-slot="photo">
+            <span class="ds-badge card-badge badge-amber" data-slot="badge">Ateliers Créatifs</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title" data-slot="title">Atelier Poterie Kids</h3>
+            <p class="card-location" data-slot="location">
+              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span>Saint-Germain-en-Laye (9 km)</span>
+            </p>
+            <p class="card-rating" data-slot="rating"><span class="star" aria-hidden="true">★</span> <strong>4,9</strong> <span>(185 avis)</span></p>
+            <button type="button" class="ds-btn ds-btn-primary card-cta" data-action="view-activity">Voir l'activité</button>
+          </div>
+        </article>
+
+        <!-- Carte 5 (2e ligne) -->
+        <article class="ds-card activity-card" data-activity-id="5" tabindex="0">
+          <div class="card-media">
+            <img src="assets/spectacle-marionnettes.jpg" alt="Spectacle de marionnettes Guignol en plein air" class="card-photo" data-slot="photo">
+            <span class="ds-badge card-badge badge-rose" data-slot="badge">Spectacles</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title" data-slot="title">Spectacle Guignol au Parc</h3>
+            <p class="card-location" data-slot="location">
+              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span>Rambouillet (15 km)</span>
+            </p>
+            <p class="card-rating" data-slot="rating"><span class="star" aria-hidden="true">★</span> <strong>4,6</strong> <span>(412 avis)</span></p>
+            <button type="button" class="ds-btn ds-btn-primary card-cta" data-action="view-activity">Voir l'activité</button>
+          </div>
+        </article>
+
+        <!-- Carte 6 (2e ligne) -->
+        <article class="ds-card activity-card" data-activity-id="6" tabindex="0">
+          <div class="card-media">
+            <img src="assets/barque-lac.jpg" alt="Famille en barque sur un lac ensoleillé" class="card-photo" data-slot="photo">
+            <span class="ds-badge card-badge badge-green" data-slot="badge">Parcs &amp; Nature</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title" data-slot="title">Balade en barque au lac</h3>
+            <p class="card-location" data-slot="location">
+              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span>Montigny-le-Bretonneux (3 km)</span>
+            </p>
+            <p class="card-rating" data-slot="rating"><span class="star" aria-hidden="true">★</span> <strong>4,7</strong> <span>(540 avis)</span></p>
+            <button type="button" class="ds-btn ds-btn-primary card-cta" data-action="view-activity">Voir l'activité</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Nouvelle section : Avis & Notes des familles (.ds-table + .ds-avatar) -->
+      <section class="reviews-section" aria-label="Avis et notes des familles">
+        <div class="reviews-header">
+          <h2 class="column-title">Avis &amp; Notes des familles</h2>
+          <span class="ds-badge ds-badge--success">Retours vérifiés</span>
+        </div>
+
+        <div class="reviews-table-wrap">
+          <table class="ds-table reviews-table">
+            <thead>
+              <tr>
+                <th>Parent</th>
+                <th>Activité</th>
+                <th>Lieu</th>
+                <th>Note</th>
+                <th>Avis récent</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="review-parent">
+                    <span class="ds-avatar" aria-hidden="true">SM</span>
+                    <span>Sophie M.</span>
+                  </div>
+                </td>
+                <td><strong>Zoo de Thoiry</strong></td>
+                <td>Thoiry</td>
+                <td><span class="ds-badge review-star-badge"><span class="star" aria-hidden="true">★</span> 4,8</span></td>
+                <td>Parcours safari génial avec les enfants, les girafes étaient tout près !</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="review-parent">
+                    <span class="ds-avatar" aria-hidden="true">TD</span>
+                    <span>Thomas D.</span>
+                  </div>
+                </td>
+                <td><strong>Bloc en famille</strong></td>
+                <td>Plaisir</td>
+                <td><span class="ds-badge review-star-badge"><span class="star" aria-hidden="true">★</span> 4,6</span></td>
+                <td>Zone enfants très sécurisée et moniteurs super bienveillants.</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="review-parent">
+                    <span class="ds-avatar" aria-hidden="true">CL</span>
+                    <span>Camille L.</span>
+                  </div>
+                </td>
+                <td><strong>Atelier Poterie Kids</strong></td>
+                <td>Saint-Germain-en-Laye</td>
+                <td><span class="ds-badge review-star-badge"><span class="star" aria-hidden="true">★</span> 4,9</span></td>
+                <td>Mon fils de 6 ans est reparti ravi avec son bol peint à la main.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- Zone 3 (Droite ~300px) : Panneau vertical pleine hauteur pour Carte Interactive Leaflet -->
+    <aside id="map-section" class="map-column" aria-label="Carte interactive">
+      <div id="map" class="map-container ds-card" data-map-container="leaflet" role="region" aria-label="Carte Leaflet"></div>
+    </aside>
+
+  </main>
+
+  <!-- Pied de page professionnel (3 colonnes Desktop / empilé Mobile) -->
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <!-- Colonne 1 : Marque -->
+      <div class="footer-col footer-brand">
+        <a href="#top" class="brand-link footer-brand-link" aria-label="Accueil Les Loupiots">
+          <span class="brand-logo" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 40 44" fill="none">
+              <path d="M20 2C10.6 2 3 9.6 3 19C3 30.5 20 42 20 42C20 42 37 30.5 37 19C37 9.6 29.4 2 20 2Z" fill="#F97316"/>
+              <circle cx="20" cy="18" r="11" fill="#FFFFFF"/>
+              <circle cx="16.5" cy="14.5" r="2.1" fill="#0F172A"/>
+              <circle cx="23.5" cy="14.5" r="2.1" fill="#EA580C"/>
+              <circle cx="20" cy="17.5" r="1.8" fill="#FACC15"/>
+              <path d="M13 23C13 20.5 14.8 19 16.5 19C18 19 19.2 20 19.5 21.5C20.2 20 21.5 19 23.5 19C25.2 19 27 20.5 27 23" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="footer-brand-title">Les <span>Loupiots</span></span>
+        </a>
+        <p class="footer-desc">
+          L'application qui aide les parents à trouver des sorties et activités ludiques pour leurs enfants.
+        </p>
+      </div>
+
+      <!-- Colonne 2 : Stack & Technologies -->
+      <div class="footer-col">
+        <h3 class="footer-heading">Stack &amp; Outils</h3>
+        <div class="footer-tech-badges" aria-label="Technologies utilisées">
+          <span class="ds-badge footer-tech-badge">HTML5</span>
+          <span class="ds-badge footer-tech-badge">CSS3 (Design System)</span>
+          <span class="ds-badge footer-tech-badge">JavaScript ES6</span>
+          <span class="ds-badge footer-tech-badge">Node.js</span>
+          <span class="ds-badge footer-tech-badge">API OpenAgenda</span>
+          <span class="ds-badge footer-tech-badge">Leaflet &amp; OpenStreetMap</span>
+        </div>
+      </div>
+
+      <!-- Colonne 3 : Signature Portfolio -->
+      <div class="footer-col">
+        <h3 class="footer-heading">À propos du projet</h3>
+        <p class="footer-author">Conçu et développé par <strong>Flora BOUETH</strong></p>
+        <p class="footer-role">Projet Portfolio — Développeuse Web &amp; Mobile</p>
+        <a href="https://github.com/" class="footer-github" target="_blank" rel="noopener noreferrer" aria-label="Profil GitHub de Flora BOUETH">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Les Loupiots — Réalisé par Flora BOUETH.</p>
+    </div>
+  </footer>
+
+  <!-- Barre de navigation Mobile fixe en bas (3 onglets centrés, Bleu nuit #0F172A) -->
+  <nav class="mobile-bottom-nav" aria-label="Navigation mobile">
+    <a href="#top" class="mobile-nav-item is-active">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1v-9.5z"/>
+      </svg>
+      <span>Accueil</span>
+    </a>
+
+    <a href="#activities-section" class="mobile-nav-item">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+        <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+        <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+        <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+      </svg>
+      <span>Activités</span>
+    </a>
+
+    <a href="#map-section" class="mobile-nav-item">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+        <line x1="8" y1="2" x2="8" y2="18"></line>
+        <line x1="16" y1="6" x2="16" y2="22"></line>
+      </svg>
+      <span>Carte</span>
+    </a>
+  </nav>
+
+  <!-- Axios & Leaflet JS -->
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <!-- Script principal (logique JavaScript et APIs) -->
+  <script src="script.js"></script>
+</body>
+</html>
