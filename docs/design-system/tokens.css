@@ -1006,6 +1006,13 @@
   border-color: var(--ds-status-danger);
 }
 
+.ds-badge-info,
+.ds-badge--info {
+  background-color: color-mix(in srgb, var(--ds-status-info) 12%, var(--ds-bg-surface));
+  color: var(--ds-status-info);
+  border-color: color-mix(in srgb, var(--ds-status-info) 35%, transparent);
+}
+
 /* @ui/accordion — Accordion / Collapse */
 .ds-accordion {
   display: flex;

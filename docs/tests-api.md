@@ -8,8 +8,8 @@ Ce document présente les résultats des tests effectués sur les deux APIs util
 
 ## API 1 : API de Géocodage (`data.geopf.fr`)
 
-**URL testée :**
-`https://data.geopf.fr/geocodage/search?q=Paris&limit=1`
+* **URL de recherche :** `https://data.geopf.fr/geocodage/search?q=Paris&limit=1` (et `limit=5` pour proposer des suggestions d'adresses pendant la saisie).
+* **URL de géolocalisation inverse :** `https://data.geopf.fr/geocodage/reverse?lat=48.8566&lon=2.3522&limit=1` (pour retrouver le nom de la ville et la région à partir du GPS).
 
 ### 1. Est-ce que l'API répond bien ?
 - **Statut HTTP :** `200 OK` — L'API fonctionne parfaitement et répond rapidement.
@@ -129,17 +129,31 @@ Quand Axios reçoit la réponse dans `res`, les données se trouvent dans `res.d
 | :--- | :--- | :--- | :--- |
 | **Titre** | `event.title_fr` | `"Centre social St Rambert d'Albon"` | `"Coupe de Normandie VTT - 25 septembre 2021 - Feuguerolles-Bully"` |
 | **Résumé** | `event.description_fr` | `"organisé par Centre social St Rambert d'Albon"` | `"Coupe de Normandie et Trophée Régional des Jeunes Vététistes"` |
+| **Description complète** | `event.longdescription_fr` | Texte HTML complet avec paragraphes et listes | Texte détaillé de l'événement |
 | **Date lisible** | `event.daterange_fr` | `"Mardi 25 mai 2021, 19h00"` | `"Samedi 25 septembre 2021, 10h00"` |
-| **Tarif / Conditions** | `event.conditions_fr` | `"Gratuit"` | `"pass sanitaire obligatoire"` |
+| **Prochains horaires (JSON)** | `event.timings` | `[{"begin": "...", "end": "..."}]` | Liste des créneaux précis à venir |
+| **Statut (JSON)** | `event.status` | `{"id": 1, "label": {"fr": "Programmé"}}` | `Programmé`, `Reporté`, `Complet`, `Annulé` |
+| **Format de présence (JSON)** | `event.attendancemode` | `{"id": 1, "label": {"fr": "Sur place"}}` | `Sur place`, `En ligne`, `Mixte` |
+| **Tarif / Conditions** | `event.conditions_fr` | `"Gratuit"` | `"10€"` ou tarif détaillé |
 | **Mots-clés** | `event.keywords_fr` | `["breton", "bretone", "danse", "atelier", "26"]` | `["sport", "vtt", "feuguerolles bully", "calvados"]` |
 | **Nom du lieu** | `event.location_name` | `"19 Avenue de Lyon, Saint-Rambert-d'Albon (26)"` | `"Feuguerolles Bully"` |
 | **Adresse** | `event.location_address` | `"Centre Social et Culturel Municipal Rosa Parks\n19 Avenue de Lyon, 26140 Saint-Rambert-d'Albon, France"` | `"Feuguerolles Bully"` |
-| **Ville** | `event.location_city` | `null` | `"Feuguerolles-Bully"` |
-| **Code postal** | `event.location_postalcode` | `null` | `"14320"` |
+| **Ville / Code postal** | `event.location_city` / `event.location_postalcode` | `null` / `null` | `"Feuguerolles-Bully"` / `"14320"` |
+| **Arrondissement** | `event.location_district` | `null` | `"20e Arrondissement"` |
+| **Accès & transports** | `event.location_access_fr` | `null` | `"Métro ligne 7, Bus 54..."` |
 | **Coordonnées GPS** | `event.location_coordinates` | `{"lon": 4.813975, "lat": 45.290874}` | `{"lon": -0.405175, "lat": 49.117471}` |
-| **Image miniature** | `event.thumbnail` | `null` | `"https://cibul.s3.amazonaws.com/60a782a88d1e433a8ff23e50a9e20356.thumb.image.jpg"` |
-| **Âge min / max** | `event.age_min` / `event.age_max` | `null` / `110` | `null` / `null` |
+| **Images** | `event.originalimage` / `event.image` / `event.location_image` | `null` | URLs des photos de l'événement et du lieu |
+| **Accessibilité** | `event.accessibility_label_fr` / `event.accessibility` | `null` | `["handicap moteur", "handicap visuel"]` / `"mi;vi"` |
+| **Âge min / max** | `event.age_min` / `event.age_max` | `null` / `110` | `2` / `10` (sert à filtrer par tranche d'âge) |
+| **Réservation & contacts (JSON)** | `event.registration` / `event.location_phone` | `null` | `[{"type": "link", "value": "..."}, {"type": "phone", ...}, {"type": "email", ...}]` |
+| **Site du lieu / Lien en ligne** | `event.location_website` / `event.onlineaccesslink` | `null` | `"http://www.theatre-longjumeau.com"` |
+| **Organisateur / Source** | `event.originagenda_title` | `"AgendaTrad"` | `"Que Faire à Paris"` |
 | **Lien vers l'événement** | `event.canonicalurl` | `"https://openagenda.com/tootsweet/events/centre-social-st-rambert-dalbon-5148959"` | `"https://openagenda.com/tootsweet/events/coupe-de-normandie-vtt-25-septembre-2021"` |
+
+#### Paramètres de requête (`where`) testés pour le site :
+- **Rayon géographique :** `within_distance(location_coordinates, geom'POINT(lon lat)', rayonEnMetres)`
+- **Activités non passées uniquement :** `lastdate_end >= 'dateHeureActuelleISO'`
+- **Filtre enfants & familles (anti-adultes) :** `(age_min is null OR age_min < 15)` combiné avec `age_min <= 14`, `age_max <= 16` ou mots-clés (`enfant`, `jeune public`, `famille`, `tout-petits`, `bébé`, `kid`).
 
 #### Attention aux données parfois vides (`null`) !
 Comme on le voit dans les deux exemples réels ci-dessus, **beaucoup de champs peuvent valoir `null`** si l'organisateur ne les a pas remplis :
