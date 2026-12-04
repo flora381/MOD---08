@@ -206,10 +206,14 @@ if (boutonGeoloc) {
     boutonGeoloc.addEventListener('click', () => {
         if (!navigator.geolocation) {
             afficherAlerte('warning', 'La géolocalisation n’est pas prise en charge par votre navigateur.');
+            document.getElementById('alert-warning')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
             return;
         }
 
+        boutonGeoloc.disabled = true;
+        if (champRecherche) champRecherche.placeholder = 'Localisation en cours...';
         afficherAlerte('info', 'Localisation en cours...');
+
         navigator.geolocation.getCurrentPosition(
             async (position) => {
                 try {
@@ -218,7 +222,10 @@ if (boutonGeoloc) {
                     const infoPosition = await geocoderInverse(latitude, longitude);
 
                     dernierLieu = { nom: infoPosition.nom, region: infoPosition.region, latitude, longitude };
-                    if (champRecherche) champRecherche.value = infoPosition.nom;
+                    if (champRecherche) {
+                        champRecherche.value = infoPosition.nom;
+                        champRecherche.placeholder = 'Ma ville ou mon adresse';
+                    }
 
                     const activites = await rechercherActivites(latitude, longitude, rayon);
                     activitesCompletes = activites;
@@ -232,11 +239,21 @@ if (boutonGeoloc) {
                     scrollerVersResultats();
                 } catch (erreur) {
                     afficherAlerte('error', 'Impossible de récupérer les activités autour de votre position.');
+                    document.getElementById('alert-error')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } finally {
+                    boutonGeoloc.disabled = false;
                 }
             },
-            () => {
-                afficherAlerte('warning', 'Accès à la géolocalisation refusé. Saisissez votre ville manuellement.');
-            }
+            (err) => {
+                boutonGeoloc.disabled = false;
+                if (champRecherche) champRecherche.placeholder = 'Ma ville ou mon adresse';
+                const message = err && err.code === 1
+                    ? 'Accès à la géolocalisation refusé dans le navigateur. Autorisez la position ou saisissez votre ville.'
+                    : 'Position GPS indisponible pour le moment sur cet appareil. Saisissez votre ville manuellement.';
+                afficherAlerte('warning', message);
+                document.getElementById('alert-warning')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            },
+            { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 }
         );
     });
 }
