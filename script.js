@@ -43,7 +43,9 @@ let idActiviteSelectionnee = null;
 let pageActuelle = 1;
 
 function obtenirParPage() {
-    return window.innerWidth >= 1024 ? 48 : 15;
+    if (window.innerWidth >= 1024) return 48;
+    if (window.innerWidth >= 640) return 16;
+    return 15;
 }
 
 function appliquerFiltresEnTempsReel(reinitialiserPage = true) {
@@ -84,7 +86,9 @@ function appliquerFiltresEnTempsReel(reinitialiserPage = true) {
         afficherListeActivites([], null, null);
         afficherPagination(0, 1, obtenirParPage(), null);
         mettreAJourCarte(dernierLieu.latitude, dernierLieu.longitude, rayonKm, [], null);
-        if (panneauDetail) panneauDetail.classList.add('hidden');
+        idActiviteSelectionnee = null;
+        reinitialiserSelectionVue();
+        retourVuePrecedente();
         return;
     }
 
@@ -238,7 +242,7 @@ function selectionnerCategorie(code) {
     boutonsCategorie.forEach((btn) => {
         btn.classList.toggle('is-active', btn.dataset.category === code);
     });
-    appliquerFiltresEnTempsReel();
+    appliquerFiltresEnTempsReel(true);
 }
 
 if (selectCategorie) {

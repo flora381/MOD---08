@@ -5,6 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Les Loupiots — Des idées de sorties en famille !</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C7.8 2 4.5 5.2 4.5 9.4c0 5.3 7.5 12.6 7.5 12.6s7.5-7.3 7.5-12.6C19.5 5.2 16.2 2 12 2z' fill='%23EA580C'/%3E%3Ccircle cx='12' cy='9.5' r='4.2' fill='%23FFFFFF'/%3E%3C/svg%3E">
 
   <!-- Design System Tokens & Composants (Plus Jakarta Sans, Inter, WCAG 2.2 AA) -->
   <link rel="stylesheet" href="docs/design-system/tokens.css">
@@ -17,6 +19,7 @@
 </head>
 
 <body>
+  <a href="#activities-list" class="skip-link">Aller directement aux activités</a>
 
   <!-- Barre du haut blanche -->
   <header class="app-header">
@@ -627,7 +630,7 @@
           <span class="ds-badge footer-tech-badge">CSS3 (Design System)</span>
           <span class="ds-badge footer-tech-badge">JavaScript ES6</span>
           <span class="ds-badge footer-tech-badge">Node.js</span>
-          <span class="ds-badge footer-tech-badge">API OpenAgenda</span>
+          <span class="ds-badge footer-tech-badge">API REST</span>
           <span class="ds-badge footer-tech-badge">Leaflet &amp; OpenStreetMap</span>
         </div>
       </div>
@@ -651,6 +654,15 @@
 
     <div class="footer-bottom">
       <p>&copy; 2026 Les Loupiots — Réalisé par Flora BOUETH.</p>
+      <details class="footer-a11y-details">
+        <summary class="footer-a11y-summary">Accessibilité du site (WCAG 2.2 AA)</summary>
+        <ul class="footer-a11y-list">
+          <li><strong>Handicap visuel &amp; daltonisme :</strong> contrastes vérifiés (WCAG 2.2 AA), textes et icônes sur chaque badge, compatible lecteurs d'écran (balises sémantiques, <code>aria-label</code>, <code>aria-live</code>).</li>
+          <li><strong>Handicap moteur :</strong> navigation complète au clavier (touches <code>Tab</code> et <code>Entrée</code>) et zones tactiles d'au moins 44 px.</li>
+          <li><strong>Handicap auditif :</strong> site 100 % visuel et écrit (aucun contenu audio ou vidéo obligatoire).</li>
+          <li><strong>Activités adaptées :</strong> filtre <em>Mode accessible</em> et détail des handicaps (Visuel, Auditif, Moteur, Mental) sur chaque fiche.</li>
+        </ul>
+      </details>
     </div>
   </footer>
 

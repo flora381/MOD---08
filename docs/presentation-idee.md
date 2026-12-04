@@ -18,4 +18,4 @@
 - **API OpenDataSoft (Événements publics OpenAgenda)** : permet de récupérer les événements publics à proposer aux parents, en appliquant un filtre par mots-clés (ex. *enfant*, *jeune public*) afin de ne conserver que les activités destinées aux enfants.
 
 ## 5. Suivi de projet (Trello)
-[Consulter le tableau Trello en direct](https://trello.com/b/TON_LIEN_ICI)
+[Consulter le tableau Trello en direct](https://trello.com/b/Oc2H6JZU/suivi-projet-les-loupiots)

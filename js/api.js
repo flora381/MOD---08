@@ -1,26 +1,19 @@
 // js/api.js (réseau uniquement)
 // Discute avec les APIs externes (Géoplateforme et OpenAgenda) via window.axios.
 
+// ============================================================================
+// PARTIE 1 : FONCTIONS UTILITAIRES (nettoyage, tarif, distance, adresse, etc.)
+// ============================================================================
+
+// Enlève les balises HTML de l'API pour afficher du texte propre avec textContent
 function nettoyerTexteHtml(texte) {
     if (!texte) return '';
-    return texte
-        .replace(/<\s*br\s*\/?>/gi, '\n')
-        .replace(/<\/(p|div|h[1-6]|ul|ol)>/gi, '\n')
-        .replace(/<\s*li[^>]*>/gi, '\n• ')
-        .replace(/<\/li>/gi, '')
-        .replace(/<[^>]*>/g, ' ')
-        .replace(/&nbsp;/gi, ' ')
-        .replace(/&amp;/gi, '&')
-        .replace(/&quot;/gi, '"')
-        .replace(/&#0?39;/gi, "'")
-        .replace(/([:.!?…✨🌿🌟🥰🎁❤️🌱])\s+-\s+/g, '$1\n• ')
-        .replace(/\s+-\s+(?=[A-ZÀÂÉÈÊËÎÏÔÖÙÛÜ])/g, '\n• ')
-        .replace(/[ \t]+/g, ' ')
-        .replace(/ *\n */g, '\n')
-        .replace(/\n{3,}/g, '\n\n')
-        .trim();
+    const prepare = texte.replace(/<br\s*\/?>|<\/p>|<\/li>/gi, '\n');
+    const doc = new DOMParser().parseFromString(prepare, 'text/html');
+    return (doc.body.textContent || '').trim();
 }
 
+// Extrait le tarif lisible, la gratuité et les prix min/max pour le filtre budget
 function formaterTarif(conditions) {
     if (!conditions || typeof conditions !== 'string') {
         return { gratuit: false, tarif: '', prixMin: null, prixMax: null };
@@ -316,13 +309,18 @@ function determinerCategorie(item) {
     return { code: 'evenements', label: 'Événements', pleinAir: false };
 }
 
+// Extrait le nom de la région depuis le contexte retourné par Géoplateforme
 function extraireRegion(properties) {
     const context = properties?.context || '';
     const parties = context.split(',').map((p) => p.trim()).filter(Boolean);
     return parties.length >= 3 ? parties[parties.length - 1] : (parties[1] || 'France');
 }
 
-// 1. Transforme une ville ou une adresse en coordonnées GPS
+// ============================================================================
+// PARTIE 2 : API #1 — GÉOPLATEFORME (data.geopf.fr) — Adresses & GPS
+// ============================================================================
+
+// 1. Transforme une ville ou une adresse tapée en coordonnées GPS (latitude, longitude)
 export async function geocoderAdresse(recherche) {
     const reponse = await window.axios.get('https://data.geopf.fr/geocodage/search/', {
         params: {
@@ -347,7 +345,7 @@ export async function geocoderAdresse(recherche) {
     };
 }
 
-// 2. Transforme des coordonnées GPS en nom de ville et région
+// 2. Transforme les coordonnées GPS du navigateur en nom de ville et région
 export async function geocoderInverse(latitude, longitude) {
     const reponse = await window.axios.get('https://data.geopf.fr/geocodage/reverse/', {
         params: {
@@ -417,7 +415,11 @@ function determinerPublic(item) {
     };
 }
 
-// 3. Récupère un maximum d'événements OpenAgenda (jusqu'à 100) pour enfants / jeune public / tout public
+// ============================================================================
+// PARTIE 3 : API #2 — OPENAGENDA / OPENDATASOFT — Activités & Sorties
+// ============================================================================
+
+// 3. Récupère les activités familiales à venir autour du point GPS (jusqu'à 2 000 résultats)
 export async function rechercherActivites(latitude, longitude, rayonKm = 10) {
     const rayonEnMetres = rayonKm * 1000;
     const maintenantIso = new Date().toISOString();
@@ -528,7 +530,11 @@ export async function rechercherActivites(latitude, longitude, rayonKm = 10) {
     }).sort((a, b) => a.distanceKm - b.distanceKm);
 }
 
-// 4. Suggère jusqu'à 5 villes ou adresses pendant la saisie
+// ============================================================================
+// PARTIE 4 : API #1 — GÉOPLATEFORME (Autocomplétion pendant la saisie)
+// ============================================================================
+
+// 4. Suggère jusqu'à 5 villes ou adresses pendant que le parent tape sa recherche
 export async function suggererAdresses(recherche) {
     const reponse = await window.axios.get('https://data.geopf.fr/geocodage/search/', {
         params: {

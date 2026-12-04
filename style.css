@@ -30,6 +30,26 @@ h4 {
 /* -------------------------------------------------------------------------
  * 1. Barre du haut blanche
  * ------------------------------------------------------------------------- */
+/* Lien d'évitement clavier (invisible sauf au focus Tab) */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 100;
+  padding: 10px 18px;
+  border-radius: 9999px;
+  background-color: var(--ds-brand-deep);
+  color: #FFFFFF;
+  font-family: var(--ds-font-heading);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 16px;
+}
+
 .app-header {
   background-color: var(--ds-bg-surface);
   border-bottom: 1px solid rgba(15, 23, 42, 0.08);
@@ -267,8 +287,10 @@ h4 {
 
 .search-input,
 .search-select {
+  width: 100%;
+  min-width: 0;
   border: none;
-  background: transparent;
+  background-color: transparent;
   padding: 8px 4px;
   font-size: 0.92rem;
   color: var(--ds-brand-deep);
@@ -789,16 +811,28 @@ h4 {
 }
 
 .detail-location {
-  margin: 0;
+  margin: 2px 0 4px;
   display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.88rem;
-  color: var(--ds-text-secondary);
+  align-items: flex-start;
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background-color: var(--ds-bg-surface);
+  border: 1.5px solid var(--ds-border-subtle);
+  border-left: 4px solid var(--ds-action-primary);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ds-brand-deep);
 }
 
 .detail-location svg {
-  color: currentColor;
+  color: var(--ds-action-primary);
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
   flex-shrink: 0;
 }
 
@@ -1263,6 +1297,37 @@ h4 {
   color: #94A3B8;
 }
 
+.footer-a11y-details {
+  margin-top: 12px;
+  display: inline-block;
+  max-width: 760px;
+}
+
+.footer-a11y-summary {
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #E2E8F0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-a11y-list {
+  margin: 12px auto 0;
+  padding: 14px 18px 14px 32px;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: left;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: #E2E8F0;
+}
+
+.footer-a11y-list li + li {
+  margin-top: 6px;
+}
+
 /* -------------------------------------------------------------------------
  * 5. Barre de navigation Mobile fixe en bas (3 onglets centrés)
  * ------------------------------------------------------------------------- */
@@ -1296,6 +1361,56 @@ h4 {
 }
 
 /* -------------------------------------------------------------------------
+ * 4b. Version Tablette uniquement (640px -> 1023px)
+ * ------------------------------------------------------------------------- */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .search-dock {
+    max-width: 820px;
+    padding: 0 24px;
+  }
+
+  .search-bar {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 10px;
+  }
+
+  .mobile-search-heading {
+    grid-column: 1 / -1;
+    margin-bottom: 4px;
+  }
+
+  .search-submit {
+    width: 100%;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+  }
+
+  .quick-filters-bar {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+  }
+
+  .quick-filters-bar .public-select {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+  }
+
+  .quick-filters-bar .ds-switch {
+    flex-shrink: 0;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+/* -------------------------------------------------------------------------
  * 5. Version Desktop (>= 1024px) fidèle à maquette-finale.png
  * ------------------------------------------------------------------------- */
 @media (min-width: 1024px) {
@@ -1303,7 +1418,27 @@ h4 {
     padding-bottom: 0;
   }
 
-  .app-header {
+  /* Lien d'évitement clavier (invisible sauf au focus Tab) */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 100;
+  padding: 10px 18px;
+  border-radius: 9999px;
+  background-color: var(--ds-brand-deep);
+  color: #FFFFFF;
+  font-family: var(--ds-font-heading);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 16px;
+}
+
+.app-header {
     padding: 14px 32px;
   }
 

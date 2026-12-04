@@ -103,6 +103,9 @@ Le site fonctionne aujourd'hui **uniquement côté navigateur (front-end)**, san
   * Un script automatique tournerait **une fois par jour côté serveur** sur les nouveaux événements OpenAgenda.
   * Il enverrait les textes et les images à une IA de modération (analyse sémantique + détection d'images inappropriées) pour ne garder que les activités 100 % adaptées aux familles, puis enregistrerait cette liste propre. Le site lirait ensuite cette liste validée instantanément et en toute sécurité.
 
+
+## 7. Suivi de projet (Trello)
+[Consulter le tableau Trello en direct](https://trello.com/b/Oc2H6JZU/suivi-projet-les-loupiots)
 ---
 
 ## Autrice
