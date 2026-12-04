@@ -125,7 +125,15 @@ function appliquerFiltresEnTempsReel(reinitialiserPage = true) {
     afficherAlerte('success', `${resultat.length} sorties familiales trouvées autour de ${dernierLieu.nom}.`);
 }
 
-async function lancerRecherche(villeSaisie, rayonKm) {
+function scrollerVersResultats() {
+    const cible = document.querySelector('.categories-column') || document.querySelector('.workspace-grid');
+    if (!cible) return;
+    const hauteurHeader = document.querySelector('.app-header')?.offsetHeight || 96;
+    const y = cible.getBoundingClientRect().top + window.scrollY - hauteurHeader - 16;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+}
+
+async function lancerRecherche(villeSaisie, rayonKm, doitScroller = false) {
     if (!villeSaisie) return;
     if (boutonRechercher) boutonRechercher.disabled = true;
     afficherAlerte('info', `Recherche des sorties autour de ${villeSaisie}...`);
@@ -144,6 +152,7 @@ async function lancerRecherche(villeSaisie, rayonKm) {
         mettreAJourCategories(activitesCompletes, categorieActuelle);
         mettreAJourEnTete(lieu.nom, rayonKm, lieu.region);
         appliquerFiltresEnTempsReel();
+        if (doitScroller) scrollerVersResultats();
     } catch (erreur) {
         console.error('Erreur lors de la recherche :', erreur);
         afficherAlerte('error', erreur.message || 'Impossible de charger les activités pour le moment.');
@@ -180,7 +189,7 @@ if (formulaire) {
         event.preventDefault();
         const ville = champRecherche ? champRecherche.value.trim() : 'Paris';
         const rayon = Number(champRayon ? champRayon.value : 10);
-        lancerRecherche(ville, rayon);
+        lancerRecherche(ville, rayon, true);
     });
 }
 
@@ -188,7 +197,7 @@ if (formulaire) {
 if (champRayon) {
     champRayon.addEventListener('change', () => {
         const ville = champRecherche && champRecherche.value.trim() ? champRecherche.value.trim() : dernierLieu.nom;
-        lancerRecherche(ville, Number(champRayon.value));
+        lancerRecherche(ville, Number(champRayon.value), true);
     });
 }
 
@@ -220,6 +229,7 @@ if (boutonGeoloc) {
                     mettreAJourCategories(activitesCompletes, categorieActuelle);
                     mettreAJourEnTete(infoPosition.nom, rayon, infoPosition.region);
                     appliquerFiltresEnTempsReel();
+                    scrollerVersResultats();
                 } catch (erreur) {
                     afficherAlerte('error', 'Impossible de récupérer les activités autour de votre position.');
                 }
