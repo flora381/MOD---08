@@ -87,6 +87,30 @@ h4 {
   color: var(--ds-action-primary);
 }
 
+.brand-logo-img {
+  height: 54px;
+  width: auto;
+  max-width: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+@media (min-width: 1024px) {
+  .brand-logo-img {
+    height: 66px;
+  }
+}
+
+.footer-logo-icon {
+  width: 44px;
+  height: 44px;
+  padding: 3px;
+  border-radius: 10px;
+  background-color: #FFFFFF;
+  object-fit: contain;
+  display: block;
+}
+
 .desktop-nav {
   display: none;
   align-items: center;
