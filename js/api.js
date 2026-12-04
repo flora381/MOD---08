@@ -36,6 +36,7 @@ function formaterTarif(conditions) {
     return { gratuit: false, tarif: tarif.replace(/\./g, ','), prixMin };
 }
 
+// Mémo : Calcule la distance en km à vol d'oiseau entre le parent et l'activité (formule de Haversine) pour pouvoir trier les résultats.
 function calculerDistanceKm(lat1, lon1, lat2, lon2) {
     const rayonTerreKm = 6371;
     const dLat = ((lat2 - lat1) * Math.PI) / 180;
@@ -50,12 +51,14 @@ function calculerDistanceKm(lat1, lon1, lat2, lon2) {
     return rayonTerreKm * c;
 }
 
+// Mémo : Arrondit la distance calculée en km avec une virgule française pour l'afficher proprement sur les badges.
 function formaterDistance(km) {
     if (km < 1) return `${Math.max(1, Math.round(km * 10) / 10).toString().replace('.', ',')} km`;
     if (km < 10) return `${km.toFixed(1).replace('.', ',')} km`;
     return `${Math.round(km)} km`;
 }
 
+// Mémo : Sert de secours si l'API n'a pas rempli la ville : récupère le nom de la ville juste après le code postal à 5 chiffres.
 function extraireVilleDepuisAdresse(adresse) {
     if (!adresse || typeof adresse !== 'string') return '';
     const matchCpVille = adresse.match(/\b\d{5}\s+([^,\n]+)/);
@@ -63,6 +66,7 @@ function extraireVilleDepuisAdresse(adresse) {
     return '';
 }
 
+// Mémo : Repère les codes postaux de Paris, Lyon et Marseille pour préciser l'arrondissement (ex : Paris 18e), sinon garde le nom de la ville.
 function formaterVilleAvecArrondissement(item) {
     const villeBase = (item.location_city || '').trim() || extraireVilleDepuisAdresse(item.location_address);
     const cpSource = `${item.location_postalcode || ''} ${item.location_address || ''}`;
@@ -93,6 +97,7 @@ function formaterVilleAvecArrondissement(item) {
     return villeBase || item.location_department || item.location_name || 'Lieu précisé sur la carte';
 }
 
+// Mémo : Prépare l'adresse courte "Code postal + Ville" (ex : 75018 Paris) pour aérer les cartes de la liste.
 function formaterCodePostalVille(item) {
     const cpBrut = (item.location_postalcode || '').trim();
     const matchCpAdresse = (item.location_address || '').match(/\b\d{5}\b/);
@@ -102,6 +107,7 @@ function formaterCodePostalVille(item) {
     return resultat || formaterVilleAvecArrondissement(item);
 }
 
+// Mémo : Reconstruit l'adresse complète (rue, code postal, ville) sans doublon pour la fiche détail.
 function formaterAdresseComplete(item) {
     const adresse = (item.location_address || '').trim();
     const cp = (item.location_postalcode || '').trim();
@@ -120,12 +126,14 @@ function formaterAdresseComplete(item) {
     return parties.join(', ');
 }
 
+// Mémo : Vérifie par sécurité qu'un lien de réservation commence bien par http:// ou https:// avant de l'afficher.
 function verifierLienHttp(url) {
     if (!url || typeof url !== 'string') return '';
     const propre = url.trim();
     return /^https?:\/\//i.test(propre) ? propre : '';
 }
 
+// Mémo : Transforme un texte JSON de l'API (status, timings, registration) en objet JS utilisable, sans planter si le format est invalide.
 function parserJsonSure(valeur) {
     if (!valeur) return null;
     if (typeof valeur !== 'string') return valeur;
@@ -136,6 +144,7 @@ function parserJsonSure(valeur) {
     }
 }
 
+// Mémo : Lit le statut OpenAgenda (Programmé, Complet, Reporté, Annulé) et choisit la couleur du badge associée.
 function extraireStatut(item) {
     const obj = parserJsonSure(item.status);
     const label = obj?.label?.fr ? String(obj.label.fr).trim() : '';
@@ -149,11 +158,13 @@ function extraireStatut(item) {
     return { label, tone: 'neutral' };
 }
 
+// Mémo : Récupère le format de l'activité (Sur place, En ligne ou Mixte) depuis le champ attendancemode de l'API.
 function extraireModePresence(item) {
     const obj = parserJsonSure(item.attendancemode);
     return obj?.label?.fr ? String(obj.label.fr).trim() : '';
 }
 
+// Mémo : Cherche la prochaine séance non passée dans timings et la met en forme en français (ex : Samedi 6 décembre · 14h00 - 16h00).
 function extraireProchainHoraire(item) {
     const liste = parserJsonSure(item.timings);
     if (!Array.isArray(liste) || liste.length === 0) return '';
@@ -185,6 +196,7 @@ function extraireProchainHoraire(item) {
     return hFin ? `${dateCap} · ${hDebut} - ${hFin}` : `${dateCap} · ${hDebut}`;
 }
 
+// Mémo : Récupère le numéro de téléphone et l'e-mail de contact de l'activité (dans location_phone et registration) sans doublon.
 function extraireContacts(item) {
     const telephones = [];
     const emails = [];
@@ -209,6 +221,7 @@ function extraireContacts(item) {
     };
 }
 
+// Mémo : Trouve le meilleur lien externe sécurisé (http/https) pour le bouton Réserver sur le site.
 function extraireLienReservation(item) {
     if (item.registration) {
         try {
@@ -234,6 +247,7 @@ const CODES_ACCESSIBILITE = {
     ii: 'Handicap intellectuel'
 };
 
+// Mémo : Traduit les codes d'accessibilité de l'API (mi, vi, hi, pi, ii) en texte français lisible sans doublon.
 function formaterAccessibilite(item) {
     let libelles = [];
 
@@ -258,12 +272,14 @@ function formaterAccessibilite(item) {
     return propres.join(', ');
 }
 
+// Mémo : Vérifie par sécurité qu'une URL de photo envoyée par l'API commence bien par http:// ou https://.
 function verifierImageHttp(url) {
     if (typeof url !== 'string') return '';
     const propre = url.trim();
     return /^https?:\/\//i.test(propre) ? propre : '';
 }
 
+// Mémo : Rassemble les photos sécurisées de l'activité et du lieu sans doublon pour la carte et la galerie détail.
 function extraireImages(item) {
     const candidates = [
         verifierImageHttp(item.originalimage || item.image || item.thumbnail),
@@ -273,6 +289,7 @@ function extraireImages(item) {
     return [...new Set(candidates)];
 }
 
+// Mémo : Analyse le titre, la description et les mots-clés de l'API pour ranger l'activité dans l'une des 5 catégories du site.
 function determinerCategorie(item) {
     const texte = [
         item.title_fr || '',
@@ -295,7 +312,7 @@ function determinerCategorie(item) {
     return { code: 'evenements', label: 'Événements', pleinAir: false };
 }
 
-// Extrait le nom de la région depuis le contexte retourné par Géoplateforme
+// Mémo : Lit la région (ex : Île-de-France) dans la réponse de Géoplateforme pour l'afficher dans le fil d'Ariane.
 function extraireRegion(properties) {
     const context = properties?.context || '';
     const parties = context.split(',').map((p) => p.trim()).filter(Boolean);

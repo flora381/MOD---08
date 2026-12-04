@@ -2,6 +2,9 @@
 
 Application web qui aide les parents à trouver des idées de sorties et d'activités pour leurs enfants autour d'une ville ou d'une adresse, avec une liste de résultats et une carte interactive.
 
+* **Site en ligne (Netlify) :** https://les-loupiots.netlify.app/
+* **Suivi de projet (Kanban Trello) :** https://trello.com/b/Oc2H6JZU/suivi-projet-les-loupiots
+
 ---
 
 ## 1. Comment ouvrir et lancer le projet
@@ -40,12 +43,26 @@ Pour tester le site sur votre ordinateur, suivez ces étapes :
 * **API OpenAgenda via OpenDataSoft (`evenements-publics-openagenda`) :** Récupère les événements à venir adaptés aux enfants et aux familles autour de la ville (dates, tarifs, accessibilité, âges, photos et liens de réservation).
 * **Leaflet & OpenStreetMap :** Affiche la grande carte interactive, la mini-carte sur chaque fiche activité, et permet d'ouvrir un itinéraire pré-rempli.
 
+### Fonctionnement des APIs (résumé technique)
+* **Adresses interrogées (endpoints) :**
+  * `https://data.geopf.fr/geocodage/search/` (et `/reverse/` pour la géolocalisation)
+  * `https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/evenements-publics-openagenda/records`
+* **Méthode et paramètres envoyés :** requêtes **`GET`** via Axios avec :
+  * Géoplateforme : `q` (nom de ville) et `limit` (1 pour centrer, 5 pour les suggestions).
+  * OpenDataSoft : `limit` (100), `offset` (pour récupérer les pages suivantes jusqu'à 2 000 résultats) et `where` (dans le rayon choisi, pas encore terminé, adapté aux familles/enfants).
+* **Données récupérées et affichées :** titre, description nettoyée, dates/horaires, tarif, public/âges, accessibilité, photos, adresse, coordonnées GPS et lien de réservation.
+* **Gestion des erreurs :** bloc `try / catch / finally` dans `script.js` (désactive le bouton pendant la recherche, affiche les messages d'information, de liste vide ou d'erreur, puis réactive le bouton à la fin).
+
 ---
 
 ## 3. Organisation des dossiers et fichiers
 
 ```text
 MOD - 08/
+├── .agent/
+│   └── skills/
+│       └── design-system/
+│           └── SKILL.md        # Règles de design et de comportement du projet
 ├── index.html                  # Page principale du site
 ├── style.css                   # Mise en page et styles de l'application
 ├── script.js                   # Fichier JS principal qui relie les actions de l'utilisateur aux APIs et à l'affichage
@@ -59,7 +76,7 @@ MOD - 08/
 │   ├── wireframes/             # Croquis et maquette finale du projet
 │   ├── presentation-idee.md    # Présentation du concept de l'application
 │   └── tests-api.md            # Notes de tests des APIs
-├── assets/                     # Photo de bannière du site (hero-family.jpg)
+├── assets/                     # Bannière (hero-family.jpg), logo et favicon du site
 ├── package.json                # Liste des outils installés (Vite, Axios)
 ├── .gitignore                  # Liste des fichiers ignorés par Git (node_modules/, dist/, .env)
 └── README.md                   # Mode d'emploi et présentation du projet
