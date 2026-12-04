@@ -5,7 +5,8 @@
 // PARTIE 1 : FONCTIONS UTILITAIRES (nettoyage, tarif, distance, adresse, etc.)
 // ============================================================================
 
-// Enlève les balises HTML de l'API pour afficher du texte propre avec textContent
+// Mémo : Garde les retours à la ligne avec .replace, lit le HTML en mémoire avec DOMParser,
+// puis récupère uniquement le texte pur avec doc.body.textContent pour l'afficher en sécurité sans innerHTML.
 function nettoyerTexteHtml(texte) {
     if (!texte) return '';
     const prepare = texte.replace(/<br\s*\/?>|<\/p>|<\/li>/gi, '\n');
@@ -13,41 +14,26 @@ function nettoyerTexteHtml(texte) {
     return (doc.body.textContent || '').trim();
 }
 
-// Extrait le tarif lisible, la gratuité et les prix min/max pour le filtre budget
+// Mémo : Nettoie les conditions tarifaires, repère si c'est gratuit,
+// sinon extrait les montants en euros pour afficher le tarif et garder prixMin pour le filtre budget.
 function formaterTarif(conditions) {
     if (!conditions || typeof conditions !== 'string') {
-        return { gratuit: false, tarif: '', prixMin: null, prixMax: null };
+        return { gratuit: false, tarif: '', prixMin: null };
     }
-    const propre = nettoyerTexteHtml(conditions);
-    const min = propre.toLowerCase();
-
-    if (min.includes('gratuit') || min.includes('entrée libre') || min.includes('entree libre')) {
-        return { gratuit: true, tarif: 'Gratuit', prixMin: 0, prixMax: 0 };
+    const texte = nettoyerTexteHtml(conditions).toLowerCase();
+    if (texte.includes('gratuit') || texte.includes('entrée libre') || texte.includes('entree libre')) {
+        return { gratuit: true, tarif: 'Gratuit', prixMin: 0 };
     }
 
-    const prixTrouves = propre.match(/\d+(?:[.,]\d{1,2})?\s*(?:€|euros?)/gi);
-    if (prixTrouves && prixTrouves.length > 0) {
-        const valeursNumeriques = prixTrouves
-            .map((p) => parseFloat(p.replace(',', '.')))
-            .filter((n) => !Number.isNaN(n));
-        const prixMin = valeursNumeriques.length > 0 ? Math.min(...valeursNumeriques) : null;
-        const prixMax = valeursNumeriques.length > 0 ? Math.max(...valeursNumeriques) : null;
+    const prix = texte.match(/\d+(?:[.,]\d{1,2})?\s*(?:€|euros?)/gi);
+    if (!prix) return { gratuit: false, tarif: '', prixMin: null };
 
-        const premierPrix = prixTrouves[0].replace(/euros?/i, '€').replace(/\s+/g, ' ').trim();
-        if (prixTrouves.length > 1) {
-            const dernierPrix = prixTrouves[prixTrouves.length - 1].replace(/euros?/i, '€').replace(/\s+/g, ' ').trim();
-            return {
-                gratuit: false,
-                tarif: premierPrix === dernierPrix ? premierPrix : `${premierPrix} - ${dernierPrix}`,
-                prixMin,
-                prixMax
-            };
-        }
-        return { gratuit: false, tarif: premierPrix, prixMin, prixMax };
-    }
+    const nombres = prix.map((p) => parseFloat(p.replace(',', '.')));
+    const prixMin = Math.min(...nombres);
+    const prixMax = Math.max(...nombres);
+    const tarif = prixMin === prixMax ? `${prixMin} €` : `${prixMin} € - ${prixMax} €`;
 
-    // Si l'API ne donne aucun vrai prix ni "gratuit", on n'invente pas de tarif
-    return { gratuit: false, tarif: '', prixMin: null, prixMax: null };
+    return { gratuit: false, tarif: tarif.replace(/\./g, ','), prixMin };
 }
 
 function calculerDistanceKm(lat1, lon1, lat2, lon2) {
@@ -57,9 +43,9 @@ function calculerDistanceKm(lat1, lon1, lat2, lon2) {
     const a =
         Math.sin(dLat / 2) * Math.sin(dLat / 2) +
         Math.cos((lat1 * Math.PI) / 180) *
-            Math.cos((lat2 * Math.PI) / 180) *
-            Math.sin(dLon / 2) *
-            Math.sin(dLon / 2);
+        Math.cos((lat2 * Math.PI) / 180) *
+        Math.sin(dLon / 2) *
+        Math.sin(dLon / 2);
     const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     return rayonTerreKm * c;
 }
@@ -504,7 +490,6 @@ export async function rechercherActivites(latitude, longitude, rayonKm = 10) {
             gratuit: infosTarif.gratuit,
             tarif: infosTarif.tarif,
             prixMin: infosTarif.prixMin,
-            prixMax: infosTarif.prixMax,
             lienReservation: extraireLienReservation(item),
             statutLabel: statut.label,
             statutTone: statut.tone,

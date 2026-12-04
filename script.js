@@ -60,11 +60,11 @@ function appliquerFiltresEnTempsReel(reinitialiserPage = true) {
     if (prixChoisi === 'free') {
         resultat = resultat.filter((act) => act.gratuit);
     } else if (prixChoisi === 'max-10') {
-        resultat = resultat.filter((act) => act.gratuit || (typeof act.prixMin === 'number' && act.prixMin <= 10));
+        resultat = resultat.filter((act) => act.gratuit || (typeof act.prixMin === 'number' && act.prixMin < 10));
     } else if (prixChoisi === 'max-20') {
-        resultat = resultat.filter((act) => act.gratuit || (typeof act.prixMin === 'number' && act.prixMin <= 20));
+        resultat = resultat.filter((act) => act.gratuit || (typeof act.prixMin === 'number' && act.prixMin < 20));
     } else if (prixChoisi === 'max-30') {
-        resultat = resultat.filter((act) => act.gratuit || (typeof act.prixMin === 'number' && act.prixMin <= 30));
+        resultat = resultat.filter((act) => act.gratuit || (typeof act.prixMin === 'number' && act.prixMin < 30));
     } else if (prixChoisi === 'paid') {
         resultat = resultat.filter((act) => !act.gratuit && typeof act.prixMin === 'number' && act.prixMin > 0);
     }
@@ -286,6 +286,19 @@ if (btnFermerDetail) {
             retourVuePrecedente();
         }
     });
+});
+
+let dernierParPage = obtenirParPage();
+let timerResize = null;
+window.addEventListener('resize', () => {
+    clearTimeout(timerResize);
+    timerResize = setTimeout(() => {
+        const nouveauParPage = obtenirParPage();
+        if (nouveauParPage !== dernierParPage && activitesCompletes.length > 0) {
+            dernierParPage = nouveauParPage;
+            appliquerFiltresEnTempsReel(false);
+        }
+    }, 150);
 });
 
 // Démarrage par défaut sur Paris
