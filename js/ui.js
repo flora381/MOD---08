@@ -30,7 +30,7 @@ const CLASSES_BADGES_CATEGORIES = {
     evenements: 'badge-purple'
 };
 
-const SVG_SECOURS = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'%3E%3Crect width='400' height='250' fill='%23F1F5F9'/%3E%3Ccircle cx='200' cy='100' r='34' fill='%23CBD5E1'/%3E%3Cpath d='M184 108l12-14 10 10 8-8 10 12h-40z' fill='%23FFFFFF'/%3E%3Ctext x='200' y='168' font-family='sans-serif' font-size='15' font-weight='bold' fill='%23475569' text-anchor='middle'%3EVisuel non fourni%3C/text%3E%3C/svg%3E";
+const SVG_SECOURS = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'%3E%3Crect width='400' height='250' fill='%23E2E8F0'/%3E%3Ccircle cx='200' cy='100' r='34' fill='%2394A3B8'/%3E%3Cpath d='M184 108l12-14 10 10 8-8 10 12h-40z' fill='%23FFFFFF'/%3E%3Ctext x='200' y='168' font-family='sans-serif' font-size='15' font-weight='bold' fill='%231E293B' text-anchor='middle'%3EVisuel non fourni%3C/text%3E%3C/svg%3E";
 
 // Sécurise chaque image : photo réelle de l'API -> SVG neutre si absente ou erreur réseau
 function appliquerImageSecurisee(imgElement, urlApi, _categorieCode, altTexte) {
